@@ -18,3 +18,12 @@ $ python -c "import platform; print(platform.uname())"
 ('Linux', 'localhost', '3.18.41+', '#7 SMP PREEMPT Wed May 30 16:45:45 MSK 2018', 'aarch64', '') 
 ~~~
 
+## Raspberry Pi 3 Model B.v2 / Raspbian stretch.
+
+~~~
+$ uname -a
+Linux raspberrypi 4.14.50-v7+ #1122 SMP Tue Jun 19 12:26:26 BST 2018 armv7l GNU/Linux
+
+$ python -c "import platform; print(platform.uname())"
+('Linux', 'raspberrypi', '4.14.50-v7+', '#1122 SMP Tue Jun 19 12:26:26 BST 2018', 'armv7l', '') 
+~~~
