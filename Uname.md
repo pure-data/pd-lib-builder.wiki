@@ -27,3 +27,12 @@ Linux raspberrypi 4.14.50-v7+ #1122 SMP Tue Jun 19 12:26:26 BST 2018 armv7l GNU/
 $ python -c "import platform; print(platform.uname())"
 ('Linux', 'raspberrypi', '4.14.50-v7+', '#1122 SMP Tue Jun 19 12:26:26 BST 2018', 'armv7l', '') 
 ~~~
+
+## Windows 10 x64 with WSL2 Ubuntu Distro.
+
+~~~
+$ uname -a
+Linux DESKTOP-K3C1GVR 5.15.153.1-microsoft-standard-WSL2 #1 SMP Fri Mar 29 23:14:13 UTC 2024 x86_64 x86_64 x86_64 GNU/Linux
+$ python3 -c "import platform; print(platform.uname())"
+uname_result(system='Linux', node='WINDOWS_MACHINE_NAME', release='5.15.153.1-microsoft-standard-WSL2', version='#1 SMP Fri Mar 29 23:14:13 UTC 2024', machine='x86_64')
+~~~
