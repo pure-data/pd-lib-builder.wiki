@@ -4,7 +4,7 @@ This should work on any SGI workstation, like the [Indy](https://en.wikipedia.or
 
 I was using an [*Indy* Virtual Machine](https://forums.irixnet.org/thread-4081.html) for this experiment.
 
-Using a VM is slow: While the Indy had a 100MHz processor (so not exactly fast by todays standards), the emulation eats 100% of one core of my i7-13700K (5.4GHz) machine, and still the Indy is slightly lagging.
+Using a VM is slow: While the Indy had a 100MHz processor (so not exactly fast by today's standards), the emulation eats 100% of one core of my i7-13700K (5.4GHz) machine, and still the Indy is slightly lagging.
 Also the emulator I am using (MAME-v0.284) is slightly buggy (not being able to print decimal numbers), which degrades its usefulness for Pd.
 
 However, I know of at least one other person who is using this on real SGI hardware (an *Octane*), which apparently is quite fast and works correctly.
@@ -76,15 +76,23 @@ When building on *IRIX64*, but your Pd has been built for n32, you will need to 
 
 ### a note on extensions
 
+IRIX comes with 3 different ABIs (o32, n32, and - on newer systems - 64), which make the binaries incompatible.
+Pd uses different file extensions to distinguish between incompatible binaries, but doesn't know anything about IRIX specific extensions.
+
+So here's what I would suggest to use:
+
 | precision | ABI | external `extension` | note |
 |-----------|-----|----------------------|------|
-| single    | o32 | `pd_irix5`           | probably not used anymore |
-| single    | n32 | `pd_irix6`           | the default on IRIX6 |
+| single    | o32 | `pd_irix5`           | was used when Pd on IRIX was still a thing; probably not used anymore |
+| single    | n32 | `pd_irix6`           | was used when Pd on IRIX was still a thing; the default on IRIX6 |
 | single    | 64  | `pd_irix64`          | could be used on IRIX64 |
 | double    | o32 | `irix-mips-64.so`    | should really not be used |
 | double    | n32 | `irix-mipsn32-64.so` |
 | double    | 64  | `irix-mips64-64.so`  |
 
+
 You have to pass these extensions manually to pd-lib-builder.
 
-You also have to pass these extensions manually when building Pd itself (the "short" extensions (e.g. `pd_irix6`) ought to be passed to Pd's configure like `--with-external-extension=pd_irix6`; the "long" extensions (e.g. `irix-mipsn32-64.so`) need to be passed with `--deken-os=irix --deken-cpu=mipsn32` - the rest is guessed automatically)
+You also have to pass these extensions manually when building Pd itself:
+- the *short* extensions (e.g. `pd_irix6`) ought to be passed to Pd's configure like `--with-external-extension=pd_irix6`
+- the *long* extensions (e.g. `irix-mipsn32-64.so`) need to be passed with `--deken-os=irix --deken-cpu=mipsn32` - the rest is guessed automatically)
