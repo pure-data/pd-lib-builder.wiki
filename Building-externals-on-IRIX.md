@@ -9,6 +9,13 @@ Also the emulator I am using (MAME-v0.284) is slightly buggy (not being able to 
 
 However, I know of at least one other person who is using this on real SGI hardware (an *Octane*), which apparently is quite fast and works correctly.
 
+## out-of-the-box support
+
+Neither pd-lib-builder nor Pd itself come with out-of-the-box support for building for IRIX.
+IRIX systems have been pretty much out of use for the last 2 decades, and accordingly the demand for Pd on IRIX has been *very low* since then.
+
+So while it won't "just work", it *should* work with a little tweaking of command line arguments, as described in this document.
+
 ## pre-requisites
 
 ### Compiler
@@ -81,18 +88,18 @@ Pd uses different file extensions to distinguish between incompatible binaries, 
 
 So here's the file extensions that I would suggest to use:
 
-| precision | ABI | external `extension` | note |
-|-----------|-----|----------------------|------|
-| single    | o32 | `pd_irix5`           | this was used when Pd on IRIX was still a thing; probably not used anymore |
-| single    | n32 | `pd_irix6`           | this was used when Pd on IRIX was still a thing; should be the default on IRIX6 |
-| single    | 64  | `pd_irix64`          | could be used on IRIX64 |
-| double    | o32 | `irix-mips-64.so`    | should really not be used |
-| double    | n32 | `irix-mipsn32-64.so` |
-| double    | 64  | `irix-mips64-64.so`  |
+| precision | ABI | external `extension` | Pd configure flags | note |
+|-----------|-----|----------------------|------|---|
+| single    | o32 | `pd_irix5`           | `--with-external-extension=pd_irix5 --with-deken-os=Irix --with-deken-cpu=mips` | this was used when Pd on IRIX was still a thing; probably not used anymore |
+| single    | n32 | `pd_irix6`           | `--with-external-extension=pd_irix6 --with-deken-os=Irix --with-deken-cpu=mipsn32` | this was used when Pd on IRIX was still a thing; should be the default on IRIX6 |
+| single    | 64  | `pd_irix64`          | `--with-external-extension=pd_irix64 --with-deken-os=Irix --with-deken-cpu=mips64` | could be used on IRIX64 |
+| double    | o32 | `irix-mips-64.so`    | `--with-external-extension=irix-mips-64.so --with-deken-os=Irix --with-deken-cpu=mips` | should really not be used |
+| double    | n32 | `irix-mipsn32-64.so` | `--with-external-extension=irix-mipsn32-64.so --with-deken-os=Irix --with-deken-cpu=mipsn32` |
+| double    | 64  | `irix-mips64-64.so`  | `--with-external-extension=irix-mips64-64.so --with-deken-os=Irix --with-deken-cpu=mips64` |
 
 
-You have to pass these extensions manually to pd-lib-builder.
+You have to pass these extensions manually to pd-lib-builder (see the `extension` column)
 
-You also have to pass these extensions manually when building Pd itself:
+You also have to pass these extensions manually when building Pd itself (see the *Pd configure flag* column):
 - the *short* extensions (e.g. `pd_irix6`) ought to be passed to Pd's configure like `--with-external-extension=pd_irix6`
 - the *long* extensions (e.g. `irix-mipsn32-64.so`) need to be passed with `--deken-os=Irix --deken-cpu=mipsn32` - the rest is guessed automatically)
