@@ -59,6 +59,7 @@ gmake \
     warn.flags=-Wall \
     extension=pd_irix6 \
     disable-dependency-tracking=1 \
+    CPPFLAGS="-DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321 -DBYTE_ORDER=4321"
     CFLAGS=-std=gnu99 \
     PDINCLUDEDIR=/usr/local/include
 ```
@@ -70,6 +71,7 @@ gmake \
 - `CFLAGS=-std=gnu99`: Pd>=0.54 uses an anonymous union in a struct, which is really only standardized since C11. Luckily the GNU-specific extension `gnu99` also supports it.
 
 ### maybe required arguments
+- `CPPFLAGS="-DLITTLE_ENDIAN=1234 -DBIG_ENDIAN=4321 -DBYTE_ORDER=4321"`: code that relies on detecting the endianness, usually fails on Irix. these defines should properly setup endianness to "big endian" (which is what is used on IRIX/mips)
 - `PDINCLUDEDIR=/usr/local/include/`: I installed Pd with `gmake install`, so the headers are in `/usr/local/include`; there the compiler will automatically find the headers, but pd-lib-builder does some sanity checks and prints a warning if I do not specify `PDINCLUDEDIR`. If your Pd-headers (`m_pd.h`) are somewhere else, this is the place to pass the path.
 - `disable-dependency-tracking=1`: This might be required, if C99-mode (as forced with the `CFLAGS=-std=gnu99`) is required for some included files (pd-lib-builder does some magic to track header-dependencies; and the `CFLAGS` are not passed in this stage; disabling dependency tracking will skip the magic).
   Also my Indy VM is very slow (esp. file-system access), and this can speed up compilation a bit. This flag is probably a bad idea while developing stuff, but for a one-off build there shouldn't be a difference (except the build time)...
